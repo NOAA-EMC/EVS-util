@@ -7,13 +7,13 @@ module load prod_util
 HOMEevs=/lfs/h2/emc/vpppg/noscrub/${USER}/EVS
 
 PDY=${1:-$(date +\%Y\%m\%d)}
-PDYm1=$(finddate.sh $PDY s-1)
-PDYm2=$(finddate.sh $PDY s-2)
-PDYm3=$(finddate.sh $PDY s-3)
-PDYm4=$(finddate.sh $PDY s-4)
-PDYm5=$(finddate.sh $PDY s-5)
-PDYm6=$(finddate.sh $PDY s-6)
-PDYm7=$(finddate.sh $PDY s-7)
+PDYm1=$($NDATE -24 ${PDY}00 | cut -c1-6)
+PDYm2=$($NDATE -48 ${PDY}00 | cut -c1-6)
+PDYm3=$($NDATE -72 ${PDY}00 | cut -c1-6)
+PDYm4=$($NDATE -96 ${PDY}00 | cut -c1-6)
+PDYm5=$($NDATE -120 ${PDY}00 | cut -c1-6)
+PDYm6=$($NDATE -144 ${PDY}00 | cut -c1-6)
+PDYm7=$($NDATE -168 ${PDY}00 | cut -c1-6)
 
 run_aigefs="YES"
 run_analyses="YES"
