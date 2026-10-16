@@ -47,7 +47,7 @@ fi
 if [ $run_analyses == "YES" ]; then
     drivers_dir=${HOMEevs}/dev/drivers/scripts/stats/analyses
     vhr_loop="00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22"
-    for vhr $vhr_loop; do
+    for vhr in $vhr_loop; do
         qsub -v VDATE=$PDYm1,vhr=$vhr ${drivers_dir}/jevs_stats_analyses_rtma_grid2obs.sh
         qsub -v VDATE=$PDYm1,vhr=$vhr ${drivers_dir}/jevs_stats_analyses_rtma_ru_grid2obs.sh
         qsub -v VDATE=$PDYm1,vhr=$vhr ${drivers_dir}/jevs_stats_analyses_urma_grid2obs.sh
@@ -73,7 +73,7 @@ fi
 if [ $run_aqm == "YES" ]; then
     drivers_dir=${HOMEevs}/dev/drivers/scripts/stats/aqm
     vhr_loop="00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22"
-    for vhr $vhr_loop; do
+    for vhr in $vhr_loop; do
         qsub -v VDATE=$PDYm3,vhr=$vhr ${drivers_dir}/jevs_stats_aqm_atmos_grid2grid.sh
         qsub -v VDATE=$PDYm3,vhr=$vhr ${drivers_dir}/jevs_stats_aqm_atmos_grid2obs.sh
     done
@@ -102,7 +102,7 @@ if [ $run_cam == "YES" ]; then
     qsub -v VDATE=$PDYm1,vhr=07 ${drivers_dir}/jevs_stats_cam_refs_grid2obs.sh
     qsub -v VDATE=$PDYm1,vhr=07 ${drivers_dir}/jevs_stats_cam_rap_grid2obs.sh
     vhr_loop="00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22"
-    for vhr $vhr_loop; do
+    for vhr in $vhr_loop; do
         qsub -v VDATE=$PDYm3,vhr=$vhr ${drivers_dir}/jevs_stats_cam_rrfs_chem_grid2obs_aeronet_aod.sh
         qsub -v VDATE=$PDYm3,vhr=$vhr ${drivers_dir}/jevs_stats_cam_rrfs_chem_grid2obs_airnow_pm10.sh
         qsub -v VDATE=$PDYm3,vhr=$vhr ${drivers_dir}/jevs_stats_cam_rrfs_chem_grid2obs_airnow_pm25.sh
@@ -206,8 +206,8 @@ if [ $run_global_chem == "YES" ]; then
     submit_month=$(echo $submit_time|cut -c5-6)
     submit_day=$(echo $submit_time|cut -c7-8)
     submit_hour=$(echo $submit_time|cut -c9-10)
-    qsub -a ${submit_year}${submit_month}${submit_day}${submit_hour}59 -v VDATE=$PDYm3,vhr=$vhr ${drivers_dir}/jevs_stats_global_chem_atmos_grid2obs_aeronet.sh
-    qsub -a ${submit_year}${submit_month}${submit_day}${submit_hour}59 -v VDATE=$PDYm3,vhr=$vhr ${drivers_dir}/jevs_stats_global_chem_atmos_grid2obs_airnow.sh
+    qsub -a ${submit_year}${submit_month}${submit_day}${submit_hour}59 -v VDATE=$PDYm3,vhr=21 ${drivers_dir}/jevs_stats_global_chem_atmos_grid2obs_aeronet.sh
+    qsub -a ${submit_year}${submit_month}${submit_day}${submit_hour}59 -v VDATE=$PDYm3,vhr=21 ${drivers_dir}/jevs_stats_global_chem_atmos_grid2obs_airnow.sh
 fi
 
 if [ $run_global_det == "YES" ]; then
