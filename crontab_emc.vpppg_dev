@@ -138,6 +138,7 @@ STEP=plots
 15 05 * * * /lfs/h2/emc/vpppg/noscrub/emc.vpppg/EVS-util/drivers/drive_jevs_dev.sh job=atmos_grid2obs_hourly_last31days 1>/u/emc.vpppg/cron_jobs/logs/evs-util/drive_plots_aqm_atmos_grid2obs_hourly_last31days.out 2>&1
 30 05 * * * /lfs/h2/emc/vpppg/noscrub/emc.vpppg/EVS-util/drivers/drive_jevs_dev.sh job=atmos_grid2obs_daily_last90days 1>/u/emc.vpppg/cron_jobs/logs/evs-util/drive_plots_aqm_atmos_grid2obs_daily_last90days.out 2>&1
 45 05 * * * /lfs/h2/emc/vpppg/noscrub/emc.vpppg/EVS-util/drivers/drive_jevs_dev.sh job=atmos_grid2grid_hourly_last31days 1>/u/emc.vpppg/cron_jobs/logs/evs-util/drive_plots_aqm_atmos_grid2grid_hourly_last31days.out 2>&1
+20 05 * * * /lfs/h2/emc/vpppg/noscrub/emc.vpppg/EVS-util/drivers/drive_jevs_dev.sh job=atmos_grid2obs_hourly_aod_last31days 1>/u/emc.vpppg/cron_jobs/logs/evs-util/drive_plots_aqm_atmos_grid2obs_hourly_aod_last31days.out 2>&1
 ## misc
 30 00 * * * /lfs/h2/emc/vpppg/noscrub/emc.vpppg/EVS-util/mirror/drive_mirror_evs.sh 1>/u/emc.vpppg/cron_jobs/logs/evs-util/drive_mirror_evs_aqm.out 2>&1
 45 06 * * * /lfs/h2/emc/vpppg/noscrub/emc.vpppg/EVS-util/transfer/drive_transfer_emcrzdm.sh run=atmos vdate=$(date -d "-4 days" +\%Y\%m\%d) 1>/u/emc.vpppg/cron_jobs/logs/evs-util/drive_transfer_emcrzdm_aqm_atmos_PDYm4.out 2>&1
